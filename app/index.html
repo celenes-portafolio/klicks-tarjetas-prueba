@@ -3656,7 +3656,7 @@ const CONFIG = { email:"hello@klickscreatives.co.uk", cardBase:"celenes-portafol
   menu:{ site:"https://klickscreatives.co.uk", about:"https://klickscreatives.co.uk", contact:"mailto:hello@klickscreatives.co.uk",
     learn:{cards:"", web:"", gbp:"", social:"", branding:"", custom:""} }
 };
-const KEY = "klicksBuilderV2", ADMIN = false;
+const KEY = "klicksBuilderV2", ADMIN = location.hash==="#admin";
 const $ = id => document.getElementById(id), h = KE.h, svg = KE.svg;
 
 /* ================= STATE ================= */
