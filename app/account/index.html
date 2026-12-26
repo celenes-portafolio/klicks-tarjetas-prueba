@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://ttsmaofphlybtwmdgcrb.supabase.co"><title>Klicks Customer Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Klicks Customer Dashboard V1.2 (23 Dec 2026). Same header, styles and button norm as the Digital Card Builder:
+   Inter 700 14 px, centred, no arrows, 38 px web / 44 px mobile, radius 6. The customer's card is rendered by the builder's own engine. */
+:root{--k:#FF4000;--ink:#161616;--mut:#6B6B72;--line:#E6E3DE;--bg:#F6F5F3;--pan:#fff;--crit:#C62828;--ok:#1E7A3A;--okbg:#E8F6EC;--soft:#FFEFE8}
+*{box-sizing:border-box}html,body{margin:0;max-width:100%;overflow-x:hidden}@supports(overflow:clip){html,body{overflow-x:clip}}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--k);outline-offset:2px}[hidden]{display:none!important}
+a{color:inherit}
+/* header (definitive 23.12): isotype + title + flag + My Account + menu */
+header.gh{height:64px;background:#1C1C1B;color:#fff;display:flex;align-items:center;gap:14px;padding:0 24px;position:sticky;top:0;z-index:40}
+.gh .iso{height:32px;width:auto;flex:none;display:block}.gh h1{font-size:18px;font-weight:600;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.gh .sp{flex:1}
+.hbtn{background:none;border:0;color:#fff;min-width:44px;height:44px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0 6px;flex:none}.hbtn:hover,.hbtn[aria-expanded=true]{background:rgba(255,255,255,.12)}
+.flag{display:inline-grid;place-items:center;line-height:0}.flag svg{display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.hd{position:relative;flex:none}
+.hpop{position:absolute;right:0;top:calc(100% + 8px);background:#fff;color:var(--ink);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.22);list-style:none;margin:0;padding:6px;min-width:170px;z-index:60}
+.hpop button.lo{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;border:0;background:none;border-radius:6px;padding:0 10px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;text-align:left}.hpop button.lo:hover{background:#FFF1EB}
+.hpop button.lo[aria-selected=true]::after{content:"";margin-left:auto;width:12px;height:6px;border-left:2px solid #1E8E3E;border-bottom:2px solid #1E8E3E;transform:translateY(-2px) rotate(-45deg)}
+.apop{width:290px;padding:18px}.apop h2{font-size:18px;margin:0 0 4px}.apop>p{margin:0 0 14px;font-size:13px;color:var(--mut)}.apop .btn{width:100%;margin:0 0 8px}
+.apop .aid{display:flex;gap:12px;align-items:center;padding:0 2px 14px;border-bottom:1px solid var(--line);margin-bottom:6px;min-width:0}.apop .aid b{display:block;font-size:15px;overflow-wrap:anywhere}.apop .aid small{display:block;color:var(--mut);font-size:13px;overflow-wrap:anywhere}
+.av{width:42px;height:42px;border-radius:50%;background:#FFEDE6;color:#D9480F;font-weight:700;font-size:14px;display:grid;place-items:center;flex:none;text-transform:uppercase}
+.arow{display:flex;gap:12px;align-items:center;width:100%;min-height:52px;border:0;background:none;padding:6px 4px;text-align:left;cursor:pointer;border-radius:6px;color:var(--ink)}.arow:hover{background:#FAF8F6}.arow b{display:block;font-size:14px}.arow small{display:block;color:var(--mut);font-size:12.5px}
+.asep{border-top:1px solid var(--line);margin:6px 0}
+.ares{display:flex;gap:10px;align-items:center;min-height:44px;border:0;background:none;padding:0 2px;color:#D9480F;font-weight:700;cursor:pointer}
+.kmenu{position:fixed;top:64px;right:0;bottom:0;width:340px;max-width:100vw;background:#fff;box-shadow:-12px 0 32px rgba(0,0,0,.16);z-index:70;overflow-y:auto;padding:18px 18px 24px}
+.kmenu .kmh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}.kmenu .kmh b{font-size:16px}.kmenu .kmh p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+.kmenu .kx{min-width:44px;height:44px;border:0;background:none;border-radius:8px;cursor:pointer;display:grid;place-items:center}
+.kmenu .kml{display:flex;align-items:center;min-height:44px;border-top:1px solid var(--line);font-weight:700;font-size:14px;text-decoration:none;padding:0 4px}.kmenu .kml.last{border-bottom:1px solid var(--line)}
+.kmenu .kmv{margin-top:20px;width:100%}
+@media(max-width:700px){header.gh{gap:4px;padding:0 12px;height:56px}.gh .iso{height:28px}.gh h1{font-size:14px;margin-left:4px}.kmenu{top:56px;left:0;right:0;bottom:auto;width:auto;max-height:calc(100dvh - 56px);box-shadow:0 16px 32px rgba(0,0,0,.18);padding:16px}.apop{position:fixed;left:8px;right:8px;top:60px;width:auto}.hpop.lng{position:fixed;right:8px;top:60px}}
+/* buttons */
+.btn{border:1.5px solid transparent;border-radius:6px;min-height:38px;padding:0 16px;font:700 14px/1.2 Inter,system-ui,sans-serif;cursor:pointer;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;max-width:100%}
+.btn.k{background:var(--k);border-color:var(--k)}.btn.k:hover{background:#E63A00;border-color:#E63A00}.btn.gh{background:#fff;color:var(--ink);border-color:#D0CCC6}.btn.gh:hover{border-color:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.lnk{background:none;border:0;padding:0;color:#D9480F;font-weight:700;cursor:pointer;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+@media(max-width:900px){.btn{min-height:44px}.lnk{min-height:44px}}
+/* layout */
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 64px)}
+.side{background:#fff;border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto}
+.side h3{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin:12px 10px 6px;font-weight:700}.side h3:first-child{margin-top:4px}
+.side nav a{display:flex;align-items:center;min-height:38px;padding:0 10px;border-radius:6px;text-decoration:none;font-weight:500;border-left:3px solid transparent}.side nav a:hover{background:#FAF8F6}
+.side nav a[aria-current=page]{background:#FFF1EB;border-left-color:var(--k);font-weight:700}
+.side nav hr{border:0;border-top:1px solid var(--line);margin:10px 8px}
+.side .out{margin-top:auto;padding:14px 8px 4px;border-top:1px solid var(--line)}.side .out .btn{width:100%}
+main{padding:24px 28px 90px;min-width:0}
+.crumb{font-size:12px;color:var(--mut);margin:0 0 4px}
+main h2.pt{font-size:28px;margin:0 0 2px;letter-spacing:-.01em}.psub{margin:0 0 20px;color:var(--mut)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g21{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}.g12{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:18px 20px;min-width:0}
+.card h3{font-size:16px;margin:0 0 6px}.card>p{margin:0 0 14px;color:var(--mut)}
+.card .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.stk{display:grid;gap:16px;align-content:start}
+.badge{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;background:#EFEDEA;color:#555;white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}.badge.k{background:#FFF1EB;color:#C43500}.badge.off{background:#F1EFEB;color:#777}
+.hrow{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.note{background:var(--soft);border-radius:10px;padding:12px 14px;color:#8A3A12;font-size:13px}
+.empty{color:var(--mut);text-align:center;padding:26px 8px}
+.fld{margin:0 0 14px;min-width:0}.fld label,.l{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:13px;margin:0 0 6px}.cnt{font-weight:500;color:var(--mut)}.cnt.over{color:var(--crit)}
+input[type=password],input[type=text],input[type=email],input[type=tel],input[type=url],select,textarea{width:100%;border:1.5px solid #D9D5CF;border-radius:8px;background:#fff;padding:0 12px;height:42px}textarea{height:auto;min-height:96px;padding:10px 12px;resize:vertical}
+input[readonly]{background:#F3F1EE;color:#555}
+@media(max-width:900px){input,select,textarea{font-size:16px!important}}
+.err{color:var(--crit);font-size:12.5px;margin:6px 0 0;font-weight:600}.help{color:var(--mut);font-size:12.5px;margin:6px 0 0}
+/* card preview: the builder's engine, 375 × 667 scaled */
+.phone{width:206px;height:355px;border:7px solid #161616;border-radius:26px;overflow:hidden;position:relative;background:#fff;flex:none}
+.phone .tsc{width:375px;height:667px;transform:scale(.512);transform-origin:0 0;position:absolute;left:0;top:0;pointer-events:none}
+.cardov{display:flex;gap:24px;align-items:flex-start}.cardov .ci{flex:1;min-width:0}.cardov h4{font-size:22px;margin:4px 0 2px}.cardov .ti{color:var(--mut);margin:0 0 16px}
+.ph-ph{width:206px;height:355px;border:2px dashed #D9D5CF;border-radius:26px;display:grid;place-items:center;color:var(--mut);text-align:center;padding:20px;flex:none}
+/* tables / lists */
+.tbl{width:100%;border-collapse:collapse}.tbl th,.tbl td{text-align:left;padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}.tbl th{font-size:12px;color:var(--mut);border-top:0}
+.lrow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.lrow:first-child{border-top:0}.lrow small{display:block;color:var(--mut)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-top:1px solid var(--line)}.kv b{font-weight:700}.kv span{color:var(--mut)}
+/* metrics */
+.met .v{font-size:28px;font-weight:700;margin:8px 0 2px}.met small{color:var(--mut)}
+.bars .br{margin:0 0 14px}.bars .br div{height:8px;border-radius:99px;background:#ECE9E5;margin-top:6px}
+/* accessories */
+.acc{display:grid;gap:8px;align-content:start}.acc img{width:100%;max-width:160px;aspect-ratio:1;object-fit:cover;border-radius:8px;justify-self:center;background:#F3F1EE}.acc b{font-size:13.5px}.acc .pr{color:#D9480F;font-weight:700;font-size:13px}.acc .btn{width:100%}
+/* FAQ */
+.faq{border-top:1px solid var(--line)}.faq:first-of-type{border-top:0}.faq button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:52px;border:0;background:none;text-align:left;font-weight:700;cursor:pointer;padding:6px 0;align-items:center}.faq button span.pm{color:var(--k);font-size:20px;font-weight:500;flex:none}.faq p{margin:0 0 14px;color:#444}
+/* assistant: in the content flow, never a modal over the card */
+.asst{background:#fff;border:1px solid var(--line);border-left:4px solid var(--k);border-radius:12px;padding:16px 18px;margin:0 0 18px}
+.asst .ah{display:flex;gap:12px;align-items:center}.asst .ah img{width:40px;height:40px}.asst .ah b{flex:1;font-size:15px}
+.asst .x{min-width:44px;height:44px;border:0;background:none;border-radius:8px;cursor:pointer;font-size:18px}
+.asst p{margin:10px 0 0;color:#444}.amode{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:10px 0 0}.amode span{font-size:12.5px;font-weight:700;color:var(--mut)}.amode button{min-height:32px;border:1.5px solid #D0CCC6;background:#fff;border-radius:6px;padding:0 12px;font-weight:700;font-size:13px;cursor:pointer}.amode button[aria-pressed=true]{border-color:var(--k);background:#FFF1EB;color:#C43500}
+.kfloat{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;border:0;background:#fff;box-shadow:0 8px 22px rgba(0,0,0,.18);cursor:pointer;display:grid;place-items:center;z-index:45;padding:0}.kfloat img{width:48px;height:48px}.kcnt{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;border-radius:999px;background:#C43500;color:#fff;font-size:11px;font-weight:700;line-height:20px;text-align:center;padding:0 5px}.kfloat[hidden]{display:none}.kfloat .kl{display:none}
+@media(max-width:360px){.gh h1{font-size:13px;line-height:1.15;white-space:normal}}
+/* closed, the opener never lies over a field or a button: free margin on desktop, its own bar at the bottom on mobile */
+@media(min-width:901px){body.kshut main{padding-right:94px}}
+@media(max-width:900px){.kfloat{left:0;right:0;bottom:0;width:auto;height:60px;border-radius:0;border-top:1px solid var(--line);box-shadow:none;display:flex;align-items:center;justify-content:center;gap:10px;font:700 14px Inter,sans-serif;color:inherit}.kfloat img{width:40px;height:40px}.kfloat .kl{display:inline}.kcnt{position:static}}
+/* sign in */
+.auth{display:grid;place-items:start center;padding:48px 16px}.auth .card{width:100%;max-width:440px;padding:28px}.auth h2{font-size:28px;margin:0 0 4px}.auth .btn{width:100%}
+.dstack{display:grid;gap:8px;margin-top:16px}
+.dok{display:flex;gap:10px;align-items:center;background:var(--okbg);border:1px solid #BFE5CB;border-radius:8px;padding:10px 12px;font-weight:700}
+/* modal + toast */
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:80;padding:16px}.mod.on{display:grid}
+.mbox{background:#fff;border-radius:14px;max-width:460px;width:100%;padding:24px;max-height:calc(100dvh - 32px);overflow:auto}.mbox h2{margin:0 0 6px;font-size:21px}.mbox>p{color:#555;margin:0 0 6px}
+.mbox .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}.mbox img{max-width:100%;border-radius:10px;margin:10px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1C1C1B;color:#fff;border-radius:8px;padding:12px 16px;font-weight:600;z-index:90;max-width:calc(100vw - 32px)}
+.qr{width:168px;height:168px;flex:none}.qr svg{width:100%;height:100%;display:block}
+.qrow{display:flex;gap:20px;align-items:flex-start}.qrow .ci{flex:1;min-width:0}
+.pill{display:inline-flex;min-height:26px;align-items:center;padding:0 12px;border-radius:999px;background:#F1EFEB;color:#777;font-size:12px;font-weight:700;white-space:nowrap}
+.loading{padding:60px;text-align:center;color:var(--mut)}
+.admbar{position:relative;z-index:35;background:#FFF3CD;border-bottom:1px solid #F0D58C;color:#5C4400;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 24px;flex-wrap:wrap;font-size:13.5px}.admbar b{margin-right:6px}
+@media(max-width:700px){.admbar{padding:8px 14px}}
+@media(max-width:1100px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g21,.g12{grid-template-columns:1fr}}
+@media(max-width:900px){.shell{display:block}.side{position:sticky;top:56px;height:auto;flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:6px 8px;overflow-x:auto;z-index:30;gap:4px}
+  .side h3,.side nav hr{display:none}.side nav{display:flex;gap:4px}.side nav a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent;border-radius:6px;min-height:44px}.side nav a[aria-current=page]{border-bottom-color:var(--k)}
+  .side .out{margin:0 0 0 8px;padding:0 0 0 8px;border-top:0;border-left:1px solid var(--line)}.side .out .btn{width:auto;white-space:nowrap}
+  main{padding:18px 14px 96px}main h2.pt{font-size:24px}}
+@media(max-width:700px){.side{top:56px}.g2,.g3{grid-template-columns:1fr}.cardov,.qrow{flex-direction:column;align-items:center}.cardov .ci,.qrow .ci{width:100%}.card{padding:16px}.tbl thead{display:none}.tbl tr{display:block;border-top:1px solid var(--line);padding:8px 0}.tbl td{display:block;border:0;padding:3px 0}}
+</style>
+</head>
+<body><div role="note" style="background:#7A1FA2;color:#fff;font:600 13px/1.5 Arial,sans-serif;padding:8px 14px;text-align:center"><span lang="es">Versión de prueba. No uses datos reales ni tarjetas reales.</span><br><span lang="en">Test version. Do not use real data or real cards.</span></div>
+<header class="gh">
+  <svg class="iso" viewBox="80 50 370 345" role="img" aria-label="Klicks"><path fill="#FFFFFF" d="M135 55H225V178L350 55H445L300 222L445 390H345L225 262V390H135Z"/><path fill="#FF450D" d="M85 165L224 168L140 268Z"/></svg>
+  <h1 id="ghT">Customer Dashboard</h1><div class="sp"></div>
+  <div class="hd"><button type="button" class="hbtn" id="lngBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="lngList"><span class="flag" id="lngFlag"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <ul class="hpop lng" id="lngList" role="listbox" hidden><li><button type="button" class="lo" role="option" data-lang="en"><span class="flag"><svg viewBox="0 0 60 30" width="22" height="11" aria-hidden="true"><clipPath id="ukc_a"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukc_a)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></svg></span>English</button></li><li><button type="button" class="lo" role="option" data-lang="es"><span class="flag"><svg viewBox="0 0 750 500" width="22" height="15" aria-hidden="true"><rect width="750" height="500" fill="#AA151B"/><rect width="750" height="250" y="125" fill="#F1BF00"/></svg></span>Español</button></li></ul></div>
+  <div class="hd"><button type="button" class="hbtn" id="accBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="accPop"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+    <div class="hpop apop" id="accPop" role="dialog" aria-labelledby="accT" hidden></div></div>
+  <button type="button" class="hbtn" id="menuBtn" aria-expanded="false" aria-controls="kMenu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+</header>
+<nav class="kmenu" id="kMenu" aria-labelledby="kmT" hidden></nav>
+<div id="app"><div class="loading">…</div></div>
+<button type="button" class="kfloat" id="kFloat" hidden><img id="kFloatImg" alt="" width="48" height="48"><span class="kl" id="kFloatL"></span></button>
+<div class="mod" id="mod" role="dialog" aria-modal="true" aria-labelledby="mT"><div class="mbox" id="mbox"></div></div>
+<script src="engine.js"></script>
+<script>
+/* ================= CONFIG ================= */
+const CONFIG = {
+  endpoint:"https://ttsmaofphlybtwmdgcrb.supabase.co/functions/v1/builder-v2",   // same server function as the builder
+  builder:"../",                                                                 // the Digital Card Builder (app/index.html)
+  email:"hello@klickscreatives.co.uk",
+  menu:{ site:"https://klickscreatives.co.uk", about:"https://klickscreatives.co.uk", contact:"mailto:hello@klickscreatives.co.uk" }
+};
+const DKEY="klicksDraftSession", LKEY="klicksDashboard";
+
+const CUST_TEST = ()=>null;
+/* Admin mode (View Customer Dashboard): opened from the Admin Dashboard with ?view=admin. The admin's session goes with every request,
+   the server checks it and records every view and correction in the audit log. */
+const ADMIN = null;   // the session is shared with the builder (same passwordless access)
+const $=id=>document.getElementById(id);
+const h=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const svg=(p,s=20)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+
+/* ================= COPY (EN / ES) ================= */
+const T = {
+en:{
+ uName:"Username", pWord:"Password", siBtn:"Sign in", badCred:"Incorrect username or password.", tstT:"Customer Test", tstP:"Test account · fictitious data · nothing is sent or saved.", tstNA:"Not available in the test account.", tstSaved:"Test account: the change is shown here only, nothing is saved.",
+  subSt:{active:"Active", past_due:"Payment due", cancelled:"Cancelled"}, planN:{digital:"Digital Card", support:"Digital Card + Design Support"}, subSince:"Active since",
+  chT:"Change requests", chFree:"Included", chSt:{pending_payment:"Payment pending", pending_review:"In review", approved:"Approved", published:"Published", rejected:"Not applied"}, chNote:"Klicks reviews each change before publishing it. Your link and QR code stay the same.",
+  admMode:"Admin mode", admP:(c,a)=>`You are viewing ${c}'s dashboard as ${a}. Changes are recorded in the audit log.`, admTest:"Test version · fictitious data · nothing is saved", admBack:"Back to Admin Dashboard", admOpen:"Open in Admin Dashboard",
+  admSaved:"Saved for the customer and recorded in the audit log.", admTestSaved:"Test version: change shown here only, nothing is saved.", admExpired:"The admin session has expired. Open the dashboard again from the Admin Dashboard.", admNoSupport:"Support requests are written by the customer. Reply to them from the Admin Dashboard.",
+  app:"Customer Dashboard", langL:"Language", menuL:"Menu", close:"Close", cancel:"Cancel",
+  nav:{card:"Your card", orders:"Orders & services", account:"Account"},
+  sec:{overview:"Overview", card:"My Digital Card", kit:"Sharing Kit", analytics:"Analytics", accessories:"Physical Accessories", orders:"My Orders", services:"Professional Services", billing:"Billing & Plan", settings:"Account Settings", help:"Help & Support"},
+  subs:{overview:n=>`Welcome back${n?", "+n:""}. Manage and share your digital card.`, card:"Update your card while keeping its public link.", kit:"Share by link, QR code or compatible NFC accessory.", analytics:"Review how people interact with your card.", accessories:"Optional products for sharing your existing digital card.", orders:"Review physical orders and their progress.", services:"Tell us your requirements. Our team will assess what we can offer.", billing:"View your plan and payment history.", settings:"Manage your private account details.", help:"Find answers or tell us what you need help with."},
+  dash:"Dashboard", signOut:"Sign out",
+  // sign in (passwordless, same access as the builder)
+  siT:"Sign in", siP:"Access your Klicks customer account.", caT:"Create your account", caP:"Use your email to save and access your designs.", email:"Email address", priv:"Private information",
+  send:"Send access link", create:"Create account", noPass:"No password required. We email you a private access link.", newCust:"New customer? Your account is created or activated after purchasing your digital card.", helpAcc:"Need help accessing your account?",
+  chkT:"Check your email", chkP:e=>`We sent an access link to ${e}. Open it to verify your email and continue.`, chkP2:"Keep this window open; it continues by itself once you verify.", resend:"Resend access link", change:"Change email address",
+  errEmail:"Enter a valid email address.", errMany:"Too many access links requested. Please try again later.", errExpired:"This access link has expired or was already used. Request a new one.", errSend:"We couldn't send the email right now. Please try again later.", errGen:"Something went wrong. Please try again.", errSession:"Your session has ended. Please sign in again.",
+  soT:"Sign out?", soP:"You will return to the sign-in screen. Saved changes will remain on your account.",
+  // account menu
+  accL:"My Account", accT:"My Account", accP:"Access your saved designs and digital card.", accIn:"Sign in", accCreate:"Create an account", accResume:"Resume a saved draft", accDash:"My Dashboard", accDashS:"Open your customer dashboard", accDrafts:"My Drafts", accDraftsS:"Continue saved designs",
+  // overview
+  myCard:"My Digital Card", st:{published:"Published", preparing:"Preparing", inactive:"Inactive", draft:"Draft"}, publicLink:"Public card link", editCard:"Edit card", viewCard:"View card", copyLink:"Copy link", copied:"Link copied.",
+  noCardT:"You don't have a digital card yet", noCardP:"Design your card in the Digital Card Builder. It will appear here after your purchase is confirmed.", startBuild:"Start building", contEdit:"Continue editing", draftCard:"Your latest saved design",
+  linkPending:"Your public link is assigned when your order is confirmed.",
+  kitT:"Digital Card Sharing Kit", kitP:"Your QR code, public link and setup guide.", openKit:"Open sharing kit",
+  ordT:"My orders", ordNone:"No physical orders yet.", ordN:n=>`${n} physical order${n===1?"":"s"}.`, viewOrd:"View orders",
+  accT2:"Physical Accessories", accP2:"Add ways to share your card.", planT:"My Plan", planP:"Review subscription and payments.", svcT:"Professional Services", svcP:"Tell us what your business needs.", openSec:"Open section",
+  // my card
+  bizT:"Business information", fName:"Name / business heading", fTitle:"Role / short heading", fDesc:"Description", fEmail:"Business email", fPhone:"Business phone", fWeb:"Website",
+  designT:"Design & buttons", designP:"Reopen the existing builder for images, layout, fonts, buttons and social icons.", save:"Save changes", openEditor:"Open design editor", prevT:"Card preview", permLink:"Permanent card link", copyPublic:"Copy public link",
+  saved:"Changes saved. Your public card stays as it is until Klicks reviews and publishes them.", savedAt:d=>`Saved changes from ${d} are waiting for review.`, reviewNote:"Your link and QR code never change. Klicks reviews every change before it is published.",
+  vName:"Enter a name or business heading (35 characters maximum).", vLen:n=>`Maximum ${n} characters.`, vEmail:"Enter a valid email address.", vWeb:"Enter a valid website address.", vPhone:"Enter a valid phone number.", vFix:"Please correct the highlighted fields.",
+  // kit
+  qrT:"QR code & card link", yourLink:"Your card link", dlQr:"Download QR PNG", qrNotLive:"Your card will be live at this link once it is published.", qrNone:"Your QR code is created from your permanent link once your order is confirmed.",
+  walT:"Digital Wallet", apple:"Apple Wallet", google:"Google Wallet", walPend:"Integration pending", notConn:"Not connected",
+  nfcT:"NFC Setup Guide", nfcP:"Configure a compatible NFC accessory using your public link.", shT:"Digital Card Sharing Guide", shP:"Share your card by link or QR in messages and print.", readGuide:"Read guide",
+  guideDeliv:"Your resources become available after your order is confirmed and your card is published and activated.", nfcGuideP:"Use your own writable NFC device or a Klicks NFC accessory with your permanent card link.", shGuideP:"A general Klicks guide to sharing your digital card by link or QR code, online and in print.",
+  // analytics
+  anNote:"Analytics tracking has not been connected. No real visits or clicks are collected.", views:"Card views", clicks:"Button clicks", saves:"Contact saves", await:"Awaiting data", overTime:"Visits over time", noTrack:"No tracking data yet", btnPerf:"Button performance", noBtns:"Your card's buttons will be listed here.",
+  // accessories
+  accNote:"Delivery not included · personalised products are made to order", viewSel:n=>`View selection (${n})`, addSel:"Add to selection", inSel:"In selection", personalise:"Personalise", priceTbc:"Price to be confirmed", each:"each",
+  selT:"Your selection", selNone:"Your selection is empty.", subtotal:"Subtotal", remove:"Remove", persNote:"Personalised: your engraving design is prepared and approved before production.",
+  selPend:"Ordering accessories from the dashboard opens once payment is connected here. Until then, contact us to order.", contactOrder:"Contact us to order",
+  // orders
+  histT:"Order history", browse:"Browse accessories", noOrd:"No orders yet", noOrdP:"Your physical orders will appear here after purchase.", oRef:"Order", oDate:"Date", oItems:"Items", oTotal:"Total", oStatus:"Status", oShip:"Delivery", tracking:"Tracking",
+  supT:"Delivery & product support", supP:"Order status, engraving proof and tracking will be shown when available.", getHelp:"Get help", cardOnly:"Digital card",
+  os:{new_paid:"Paid", awaiting_design_review:"Pending Design Review", in_review:"In review", awaiting_changes:"Awaiting changes", published:"Published", cancelled:"Cancelled"},
+  ss:{not_required:"Not required", pending:"Preparing", nfc_programmed:"NFC programmed", shipped:"Shipped", delivered:"Delivered"},
+  // services
+  brT:"Branding & Visual Identity", brP:"Need a logo or stronger visual identity for your business?", brCta:"Request branding assistance", cuT:"Custom Digital Solutions", cuP:"Tell us what additional functionality your business needs.", cuCta:"Describe your requirements",
+  enqT:"My enquiries", enqNone:"No enquiries yet", enqNote:"Scope, availability, price and delivery are subject to individual review. An enquiry does not place a paid order.", enqType:{branding:"Branding & Visual Identity", custom:"Custom Digital Solutions", solution:"Custom Digital Solution"},
+  es_:{"Received":"Received","Under review":"Under review","Awaiting information":"Awaiting information","Proposal sent":"Proposal sent","Unable to proceed":"Unable to proceed","Closed":"Closed"},
+  // billing
+  curPlan:"Current plan", notConf:"Not configured", planTxt:"Plan, pricing and renewal terms will be shown from the actual purchase record.", access:"Digital card access", accessOn:"Active", accessPrep:"Preparing", accessOff:"Not purchased", accessInactive:"Inactive", renewal:"Next renewal", notSet:"Not set",
+  payT:"Payment method", payP:"No payment method is stored in your dashboard.", payNote:"Payment details are handled by the payment provider, never stored in the dashboard.", invT:"Payments", invNone:"No billing records available",
+  // settings
+  persT:"Personal details", holder:"Account holder", cEmail:"Contact email", cEmailH:"This is your private access email. To use a different one, sign in with it.", prefLang:"Preferred language", saveAcc:"Save account details", accSaved:"Account details saved.",
+  secT:"Security", secP:"Your account uses a private access link sent to your verified email. No password is stored.", addrT:"Delivery addresses", addrP:"Add a delivery address when you place a physical order.", manageDel:"Manage delivery",
+  // help
+  faqT:"Common questions", faq:[["How do I change my digital card?","Open My Digital Card, update your details and save, or open the design editor for images, layout, fonts and buttons. Klicks reviews changes before they are published; your link and QR code stay the same."],["How do I configure an NFC accessory?","Open Sharing Kit and read the NFC Setup Guide. Accessories are configured with your permanent card link."],["Where can I track my order?","My Orders shows the status of each order and its tracking number when it is available."],["What about guarantees and returns?","Guarantees and returns follow the terms you accepted with your order. If you need help with a product, contact support below and tell us your order reference."]],
+  conT:"Contact support", topic:"Topic", topics:{card:"My digital card", orders:"Orders & delivery", accessories:"Accessories", billing:"Billing & plan", account:"Account", other:"Something else"}, howHelp:"How can we help?", descIssue:"Describe the issue…", saveReq:"Save support request", reqSaved:"Support request saved. We'll reply by email.", reqShort:"Please describe the issue (at least 10 characters).", reqMany:"Too many requests in a short time. Please try again later.", myReq:"My support requests", rs:{"Received":"Received","In progress":"In progress","Resolved":"Resolved"},
+  // assistant
+  kA:"Klicks Assistant", modeL:"Assistant mode", essential:"Essential", creative:"Creative", kPend:n=>`${n} pending observation${n===1?"":"s"}`, kOpen:"Open Klicks Assistant", kClose:"Close assistant", toHelp:"Help & Support",
+  tips:{overview:"Your public link stays the same when you edit your card or order accessories.", card:"Check contact details and links before saving. Your permanent link stays the same.", kit:"Test your QR code with a phone camera before printing it.", analytics:"Figures appear here only once tracking is connected; nothing is estimated.", accessories:"Personalised products are engraved with your logo and permanent QR code.", orders:"Keep your order reference to hand when you contact us.", services:"An enquiry is reviewed individually and never places a paid order.", billing:"Payments are handled by the payment provider.", settings:"Your access email is private and never shown on your card.", help:"Tell us your order reference so we can help faster."},
+  sugg:{overview:"Suggestion: share your card link in your email signature.", card:"Suggestion: consider a clear primary action, a short description and consistent button colours.", kit:"Suggestion: add your QR code to printed materials and your shop counter.", analytics:"", accessories:"Suggestion: an NFC phone tag lets you share your card with a tap.", orders:"", services:"Suggestion: describe your goal and audience in your enquiry.", billing:"", settings:"", help:""},
+  date:d=>{ try{ return new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}); }catch(e){ return ""; } },
+  mTag:"Helping businesses get found online.", mAbout:"About us", mServices:"Our services", mContact:"Contact us", mVisit:"Visit our website",
+  mSvc:["Digital Business Cards","Website Design","Google Business Profile","Social Media","Branding & Visual Identity","Custom Digital Solutions"]
+},
+es:{
+ uName:"Usuario", pWord:"Contraseña", siBtn:"Iniciar sesión", badCred:"Usuario o contraseña incorrectos.", tstT:"Customer Test", tstP:"Cuenta de prueba · datos ficticios · no se envía ni se guarda nada.", tstNA:"No disponible en la cuenta de prueba.", tstSaved:"Cuenta de prueba: el cambio solo se muestra aquí, no se guarda.",
+  subSt:{active:"Activa", past_due:"Pago pendiente", cancelled:"Cancelada"}, planN:{digital:"Tarjeta digital", support:"Tarjeta digital + soporte de diseño"}, subSince:"Activa desde",
+  chT:"Solicitudes de cambio", chFree:"Incluido", chSt:{pending_payment:"Pago pendiente", pending_review:"En revisión", approved:"Aprobado", published:"Publicado", rejected:"No aplicado"}, chNote:"Klicks revisa cada cambio antes de publicarlo. Tu enlace y tu código QR no cambian.",
+  admMode:"Modo administrativo", admP:(c,a)=>`Estás viendo el panel de ${c} como ${a}. Los cambios quedan registrados en el registro de actividad.`, admTest:"Versión de pruebas · datos ficticios · no se guarda nada", admBack:"Volver al panel de administración", admOpen:"Abrir en el panel de administración",
+  admSaved:"Guardado para el cliente y registrado en el registro de actividad.", admTestSaved:"Versión de pruebas: el cambio solo se muestra aquí, no se guarda.", admExpired:"La sesión de administración ha caducado. Vuelve a abrir el panel desde el panel de administración.", admNoSupport:"Las solicitudes de soporte las escribe el cliente. Respóndelas desde el panel de administración.",
+  app:"Panel del cliente", langL:"Idioma", menuL:"Menú", close:"Cerrar", cancel:"Cancelar",
+  nav:{card:"Tu tarjeta", orders:"Pedidos y servicios", account:"Cuenta"},
+  sec:{overview:"Resumen", card:"Mi tarjeta digital", kit:"Kit para compartir", analytics:"Estadísticas", accessories:"Accesorios físicos", orders:"Mis pedidos", services:"Servicios profesionales", billing:"Facturación y plan", settings:"Ajustes de la cuenta", help:"Ayuda y soporte"},
+  subs:{overview:n=>`Hola de nuevo${n?", "+n:""}. Gestiona y comparte tu tarjeta digital.`, card:"Actualiza tu tarjeta manteniendo su enlace público.", kit:"Comparte con tu enlace, tu código QR o un accesorio NFC compatible.", analytics:"Consulta cómo interactúan las personas con tu tarjeta.", accessories:"Productos opcionales para compartir tu tarjeta digital.", orders:"Consulta tus pedidos físicos y su estado.", services:"Cuéntanos qué necesitas. Nuestro equipo valorará qué podemos ofrecerte.", billing:"Consulta tu plan y tu historial de pagos.", settings:"Gestiona los datos privados de tu cuenta.", help:"Encuentra respuestas o cuéntanos en qué necesitas ayuda."},
+  dash:"Panel", signOut:"Cerrar sesión",
+  siT:"Iniciar sesión", siP:"Accede a tu cuenta de cliente de Klicks.", caT:"Crea tu cuenta", caP:"Usa tu correo para guardar tus diseños y acceder a ellos.", email:"Correo electrónico", priv:"Información privada",
+  send:"Enviar enlace de acceso", create:"Crear cuenta", noPass:"Sin contraseña. Te enviamos un enlace de acceso privado por correo.", newCust:"¿Cliente nuevo? Tu cuenta se crea o activa al comprar tu tarjeta digital.", helpAcc:"¿Necesitas ayuda para acceder a tu cuenta?",
+  chkT:"Revisa tu correo", chkP:e=>`Hemos enviado un enlace de acceso a ${e}. Ábrelo para verificar tu correo y continuar.`, chkP2:"Deja esta ventana abierta; continuará sola cuando verifiques.", resend:"Reenviar enlace de acceso", change:"Cambiar correo",
+  errEmail:"Introduce un correo válido.", errMany:"Has pedido demasiados enlaces. Inténtalo más tarde.", errExpired:"Este enlace ha caducado o ya se usó. Pide uno nuevo.", errSend:"Ahora mismo no podemos enviar el correo. Inténtalo más tarde.", errGen:"Algo ha fallado. Inténtalo de nuevo.", errSession:"Tu sesión ha terminado. Vuelve a iniciar sesión.",
+  soT:"¿Cerrar sesión?", soP:"Volverás a la pantalla de acceso. Los cambios guardados se mantienen en tu cuenta.",
+  accL:"Mi cuenta", accT:"Mi cuenta", accP:"Accede a tus diseños guardados y a tu tarjeta digital.", accIn:"Iniciar sesión", accCreate:"Crear una cuenta", accResume:"Reanudar un borrador guardado", accDash:"Mi panel", accDashS:"Abre tu panel del cliente", accDrafts:"Mis borradores", accDraftsS:"Continúa tus diseños guardados",
+  myCard:"Mi tarjeta digital", st:{published:"Publicada", preparing:"En preparación", inactive:"Inactiva", draft:"Borrador"}, publicLink:"Enlace público de la tarjeta", editCard:"Editar tarjeta", viewCard:"Ver tarjeta", copyLink:"Copiar enlace", copied:"Enlace copiado.",
+  noCardT:"Aún no tienes una tarjeta digital", noCardP:"Diseña tu tarjeta en el Digital Card Builder. Aparecerá aquí cuando se confirme tu compra.", startBuild:"Empezar a crear", contEdit:"Seguir editando", draftCard:"Tu último diseño guardado",
+  linkPending:"Tu enlace público se asigna cuando se confirma tu pedido.",
+  kitT:"Kit para compartir tu tarjeta", kitP:"Tu código QR, tu enlace público y la guía de configuración.", openKit:"Abrir el kit",
+  ordT:"Mis pedidos", ordNone:"Aún no tienes pedidos físicos.", ordN:n=>`${n} pedido${n===1?"":"s"} físico${n===1?"":"s"}.`, viewOrd:"Ver pedidos",
+  accT2:"Accesorios físicos", accP2:"Añade formas de compartir tu tarjeta.", planT:"Mi plan", planP:"Consulta tu suscripción y tus pagos.", svcT:"Servicios profesionales", svcP:"Cuéntanos qué necesita tu negocio.", openSec:"Abrir sección",
+  bizT:"Información del negocio", fName:"Nombre / encabezado del negocio", fTitle:"Cargo / encabezado corto", fDesc:"Descripción", fEmail:"Correo del negocio", fPhone:"Teléfono del negocio", fWeb:"Web",
+  designT:"Diseño y botones", designP:"Vuelve a abrir el editor para imágenes, distribución, tipografías, botones e iconos sociales.", save:"Guardar cambios", openEditor:"Abrir editor de diseño", prevT:"Vista previa", permLink:"Enlace permanente de la tarjeta", copyPublic:"Copiar enlace público",
+  saved:"Cambios guardados. Tu tarjeta pública no cambia hasta que Klicks los revise y publique.", savedAt:d=>`Los cambios guardados el ${d} están pendientes de revisión.`, reviewNote:"Tu enlace y tu código QR no cambian nunca. Klicks revisa cada cambio antes de publicarlo.",
+  vName:"Introduce un nombre o encabezado (máximo 35 caracteres).", vLen:n=>`Máximo ${n} caracteres.`, vEmail:"Introduce un correo válido.", vWeb:"Introduce una dirección web válida.", vPhone:"Introduce un teléfono válido.", vFix:"Corrige los campos marcados.",
+  qrT:"Código QR y enlace", yourLink:"El enlace de tu tarjeta", dlQr:"Descargar QR en PNG", qrNotLive:"Tu tarjeta estará disponible en este enlace cuando se publique.", qrNone:"Tu código QR se crea a partir de tu enlace permanente cuando se confirma tu pedido.",
+  walT:"Cartera digital", apple:"Apple Wallet", google:"Google Wallet", walPend:"Integración pendiente", notConn:"No conectado",
+  nfcT:"Guía de configuración NFC", nfcP:"Configura un accesorio NFC compatible con tu enlace público.", shT:"Guía para compartir tu tarjeta", shP:"Comparte tu tarjeta con tu enlace o tu QR en mensajes e impresos.", readGuide:"Leer la guía",
+  guideDeliv:"Tus recursos están disponibles cuando se confirma tu pedido y tu tarjeta está publicada y activada.", nfcGuideP:"Usa tu propio dispositivo NFC regrabable o un accesorio NFC de Klicks con el enlace permanente de tu tarjeta.", shGuideP:"Una guía general de Klicks para compartir tu tarjeta digital con tu enlace o tu código QR, en internet y en impresos.",
+  anNote:"Las estadísticas aún no están conectadas. No se recogen visitas ni clics reales.", views:"Visitas a la tarjeta", clicks:"Clics en botones", saves:"Contactos guardados", await:"Sin datos todavía", overTime:"Visitas en el tiempo", noTrack:"Aún no hay datos", btnPerf:"Rendimiento de los botones", noBtns:"Aquí aparecerán los botones de tu tarjeta.",
+  accNote:"Envío no incluido · los productos personalizados se fabrican por encargo", viewSel:n=>`Ver selección (${n})`, addSel:"Añadir a la selección", inSel:"En la selección", personalise:"Personalizar", priceTbc:"Precio por confirmar", each:"unidad",
+  selT:"Tu selección", selNone:"Tu selección está vacía.", subtotal:"Subtotal", remove:"Quitar", persNote:"Personalizado: tu diseño de grabado se prepara y se aprueba antes de fabricarlo.",
+  selPend:"El pedido de accesorios desde el panel se abrirá cuando el pago esté conectado aquí. Mientras tanto, escríbenos para pedirlos.", contactOrder:"Escríbenos para pedir",
+  histT:"Historial de pedidos", browse:"Ver accesorios", noOrd:"Aún no hay pedidos", noOrdP:"Tus pedidos físicos aparecerán aquí después de la compra.", oRef:"Pedido", oDate:"Fecha", oItems:"Artículos", oTotal:"Total", oStatus:"Estado", oShip:"Envío", tracking:"Seguimiento",
+  supT:"Envíos y soporte de producto", supP:"El estado, la prueba de grabado y el seguimiento se mostrarán cuando estén disponibles.", getHelp:"Pedir ayuda", cardOnly:"Tarjeta digital",
+  os:{new_paid:"Pagado", awaiting_design_review:"Revisión de diseño pendiente", in_review:"En revisión", awaiting_changes:"Pendiente de cambios", published:"Publicada", cancelled:"Cancelado"},
+  ss:{not_required:"No necesario", pending:"En preparación", nfc_programmed:"NFC programado", shipped:"Enviado", delivered:"Entregado"},
+  brT:"Branding e identidad visual", brP:"¿Necesitas un logo o una identidad visual más sólida para tu negocio?", brCta:"Solicitar ayuda de branding", cuT:"Soluciones digitales a medida", cuP:"Cuéntanos qué funcionalidad adicional necesita tu negocio.", cuCta:"Describir tus necesidades",
+  enqT:"Mis consultas", enqNone:"Aún no hay consultas", enqNote:"El alcance, la disponibilidad, el precio y el plazo se valoran de forma individual. Una consulta no genera un pedido de pago.", enqType:{branding:"Branding e identidad visual", custom:"Soluciones digitales a medida", solution:"Solución digital a medida"},
+  es_:{"Received":"Recibida","Under review":"En revisión","Awaiting information":"Pendiente de información","Proposal sent":"Propuesta enviada","Unable to proceed":"No es posible continuar","Closed":"Cerrada"},
+  curPlan:"Plan actual", notConf:"Sin configurar", planTxt:"El plan, el precio y las condiciones de renovación se mostrarán a partir de tu compra real.", access:"Acceso a la tarjeta digital", accessOn:"Activo", accessPrep:"En preparación", accessOff:"Sin comprar", accessInactive:"Inactivo", renewal:"Próxima renovación", notSet:"Sin definir",
+  payT:"Método de pago", payP:"No hay ningún método de pago guardado en tu panel.", payNote:"Los datos de pago los gestiona el proveedor de pagos; nunca se guardan en el panel.", invT:"Pagos", invNone:"No hay registros de facturación",
+  persT:"Datos personales", holder:"Titular de la cuenta", cEmail:"Correo de contacto", cEmailH:"Es tu correo de acceso privado. Para usar otro, inicia sesión con él.", prefLang:"Idioma preferido", saveAcc:"Guardar datos de la cuenta", accSaved:"Datos de la cuenta guardados.",
+  secT:"Seguridad", secP:"Tu cuenta usa un enlace de acceso privado que se envía a tu correo verificado. No se guarda ninguna contraseña.", addrT:"Direcciones de envío", addrP:"Añade una dirección de envío cuando hagas un pedido físico.", manageDel:"Gestionar envíos",
+  faqT:"Preguntas frecuentes", faq:[["¿Cómo cambio mi tarjeta digital?","Abre Mi tarjeta digital, actualiza tus datos y guarda, o abre el editor de diseño para imágenes, distribución, tipografías y botones. Klicks revisa los cambios antes de publicarlos; tu enlace y tu código QR no cambian."],["¿Cómo configuro un accesorio NFC?","Abre el Kit para compartir y lee la guía de configuración NFC. Los accesorios se configuran con el enlace permanente de tu tarjeta."],["¿Dónde sigo mi pedido?","En Mis pedidos verás el estado de cada pedido y su número de seguimiento cuando esté disponible."],["¿Qué pasa con las garantías y devoluciones?","Las garantías y devoluciones siguen las condiciones que aceptaste con tu pedido. Si necesitas ayuda con un producto, escríbenos abajo e indica la referencia de tu pedido."]],
+  conT:"Contactar con soporte", topic:"Tema", topics:{card:"Mi tarjeta digital", orders:"Pedidos y envíos", accessories:"Accesorios", billing:"Facturación y plan", account:"Cuenta", other:"Otro"}, howHelp:"¿En qué podemos ayudarte?", descIssue:"Describe el problema…", saveReq:"Guardar solicitud de soporte", reqSaved:"Solicitud guardada. Te responderemos por correo.", reqShort:"Describe el problema (al menos 10 caracteres).", reqMany:"Demasiadas solicitudes en poco tiempo. Inténtalo más tarde.", myReq:"Mis solicitudes de soporte", rs:{"Received":"Recibida","In progress":"En curso","Resolved":"Resuelta"},
+  kA:"Klicks Assistant", modeL:"Modo del asistente", essential:"Esencial", creative:"Creativo", kPend:n=>`${n} ${n===1?"observación pendiente":"observaciones pendientes"}`, kOpen:"Abrir Klicks Assistant", kClose:"Cerrar el asistente", toHelp:"Ayuda y soporte",
+  tips:{overview:"Tu enlace público no cambia cuando editas tu tarjeta o pides accesorios.", card:"Revisa tus datos de contacto y enlaces antes de guardar. Tu enlace permanente no cambia.", kit:"Prueba tu código QR con la cámara del móvil antes de imprimirlo.", analytics:"Las cifras solo aparecerán cuando las estadísticas estén conectadas; no se estima nada.", accessories:"Los productos personalizados llevan grabados tu logo y tu código QR permanente.", orders:"Ten a mano la referencia de tu pedido cuando nos escribas.", services:"Cada consulta se valora de forma individual y nunca genera un pedido de pago.", billing:"Los pagos los gestiona el proveedor de pagos.", settings:"Tu correo de acceso es privado y nunca se muestra en tu tarjeta.", help:"Indícanos la referencia de tu pedido para ayudarte antes."},
+  sugg:{overview:"Sugerencia: añade el enlace de tu tarjeta a la firma de tu correo.", card:"Sugerencia: usa una acción principal clara, una descripción corta y colores de botón coherentes.", kit:"Sugerencia: añade tu código QR a tus impresos y al mostrador de tu negocio.", analytics:"", accessories:"Sugerencia: una etiqueta NFC en el móvil te permite compartir tu tarjeta con un toque.", orders:"", services:"Sugerencia: explica tu objetivo y tu público en la consulta.", billing:"", settings:"", help:""},
+  date:d=>{ try{ return new Date(d).toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"}); }catch(e){ return ""; } },
+  mTag:"Ayudamos a que encuentren tu negocio en internet.", mAbout:"Sobre nosotros", mServices:"Nuestros servicios", mContact:"Contacto", mVisit:"Visita nuestra web",
+  mSvc:["Tarjetas digitales","Diseño web","Perfil de Empresa en Google","Redes sociales","Branding e identidad visual","Soluciones digitales a medida"]
+}};
+
+/* ================= STATE ================= */
+const SECTIONS=[["card",["overview","card","kit","analytics"]],["orders",["accessories","orders","services"]],["account",["billing","settings","help"]]];
+const ALL=SECTIONS.flatMap(x=>x[1]);
+let U=(()=>{ try{ return JSON.parse(localStorage.getItem(LKEY)||"{}"); }catch(e){ return {}; } })();
+/* Language: the one chosen in this panel; if none was chosen here, the builder's (same browser); then the browser's. langBy tells a choice made here from an inherited one. */
+const builderLang=()=>{ try{ const l=JSON.parse(localStorage.getItem("klicksBuilderV2")||"null").UI.lang; return l==="es"||l==="en"?l:""; }catch(e){ return ""; } };
+U.langBy = U.lang&&U.langBy!=="builder" ? "user" : "builder";
+U={langBy:U.langBy, lang:(U.langBy==="user"?U.lang:builderLang()||U.lang)||(/^es/i.test(navigator.language||"")?"es":"en"), mode:U.mode||"essential", shut:U.shut===true, asst:U.shut!==true, sel:U.sel||{}};   // 25 Dec 2026 · 3D: the assistant is open unless this person closed it (shut); an earlier "asst:false" alone does not count
+let t=T[U.lang], DATA=null, PRICES=null, AUTH={st:"email", mode:"signin", email:"", err:"", poll:null, timer:null, busy:false}, FORM=null;
+const saveU=()=>{ try{ localStorage.setItem(LKEY, JSON.stringify(U)); }catch(e){} };
+function session(){ if(ADMIN) return {session:null, email:ADMIN.email, admin:true}; const ct=CUST_TEST(); if(ct) return {session:"test", email:ct, test:true}; try{ const x=JSON.parse(localStorage.getItem(DKEY)||"null"); return x&&x.session&&x.exp>Date.now()?x:null; }catch(e){ return null; } }
+function keep(session,email){ try{ localStorage.setItem(DKEY, JSON.stringify({session,email,exp:Date.now()+29*864e5})); }catch(e){} }
+function drop(){ try{ localStorage.removeItem(DKEY); sessionStorage.removeItem(TKEY); }catch(e){} DATA=null; }
+async function post(path, body){ const r=await fetch(CONFIG.endpoint+path,{method:"POST",headers:{"Content-Type":"application/json",...(ADMIN&&path.startsWith("/admin/")?{Authorization:"Bearer "+ADMIN.token}:{})},body:JSON.stringify(body)}); const j=await r.json().catch(()=>({})); if(!r.ok) throw Object.assign(new Error(j.error||"error"),{code:j.error||"error"}); return j; }
+function errText(c){ return ({test_account:t.tstNA, bad_email:t.errEmail, too_many_links:t.errMany, link_expired:t.errExpired, link_invalid:t.errExpired, email_unavailable:t.errSend, draft_session:t.errSession, message_short:t.reqShort, too_many_requests:t.reqMany})[c]||t.errGen; }
+function toast(m){ document.querySelectorAll(".toast").forEach(x=>x.remove()); const d=document.createElement("div"); d.className="toast"; d.setAttribute("role","status"); d.textContent=m; document.body.appendChild(d); setTimeout(()=>d.remove(),4200); }
+const money=(p,cur)=>p==null?"":KD.moneyFmt(p,(cur||"GBP").toUpperCase());   // an amount of an order, in the currency it was charged in
+/* Phase 3E: accessory prices follow the same rule as the builder (language + time zone of the device) */
+const curNow=()=>{ let tz=""; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""; }catch(e){} return KD.currencyFor(U.lang, tz, PRICES&&PRICES.fx); };
+const conv=p=>KD.convert(p,curNow());
+const route=()=>{ const r=(location.hash||"").replace(/^#\/?/,""); return ALL.includes(r)?r:"overview"; };
+const builderURL=q=>CONFIG.builder+(q?"?"+q:"");
+
+/* ================= HEADER: language, My Account, corporate menu (one layer at a time) ================= */
+let LAYER=null;
+function closeLayer(focus=true){ if(!LAYER) return; const {el,btn}=LAYER; el.hidden=true; btn.setAttribute("aria-expanded","false"); LAYER=null; if(focus) btn.focus(); }
+function openLayer(el,btn,draw){ const same=LAYER&&LAYER.el===el; closeLayer(false); if(same){ btn.focus(); return; } if(draw) draw(); el.hidden=false; btn.setAttribute("aria-expanded","true"); LAYER={el,btn}; const f=el.querySelector("[aria-selected=true],button,a"); if(f) f.focus(); }
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(LAYER){ closeLayer(); } else if($("mod").classList.contains("on")) closeMod(); } });
+document.addEventListener("click",e=>{ if(LAYER && e.target.isConnected && !LAYER.el.contains(e.target) && !LAYER.btn.contains(e.target)) closeLayer(false); });
+$("lngBtn").onclick=()=>openLayer($("lngList"),$("lngBtn"));
+$("accBtn").onclick=()=>openLayer($("accPop"),$("accBtn"),drawAcc);
+$("menuBtn").onclick=()=>openLayer($("kMenu"),$("menuBtn"),drawMenu);
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{ closeLayer(); U.langBy="user"; if(U.lang===b.dataset.lang){ saveU(); return; } const old=T[U.lang]; U.lang=b.dataset.lang; const k=AUTH.err&&Object.keys(old).find(k=>old[k]===AUTH.err); if(k) AUTH.err=T[U.lang][k]; saveU(); render(); });   // never translates the customer's own texts
+const ACC_I={dash:"<rect x='3' y='3' width='7' height='7' rx='1'/><rect x='14' y='3' width='7' height='7' rx='1'/><rect x='3' y='14' width='7' height='7' rx='1'/><rect x='14' y='14' width='7' height='7' rx='1'/>", draft:"<rect x='5' y='3' width='14' height='18' rx='2'/><path d='M9 9h6M9 13h6'/>", out:"<path d='M5 12h14'/><path d='m13 6 6 6-6 6'/>"};
+function initials(){ const n=(DATA&&DATA.user.name)||"", em=(session()||{}).email||""; const src=n.trim()?n.trim().split(/\s+/).map(w=>w[0]).join(""):em.split("@")[0].replace(/[^a-z0-9]/gi," ").trim().split(/\s+/).map(w=>w[0]).join(""); return (src||"K").slice(0,2); }
+function drawAcc(){ const ses=session(), el=$("accPop");
+  if(ADMIN){ el.innerHTML=`<h2 id="accT">${t.admMode}</h2><p>${h(t.admP(ADMIN.email, ADMIN.admin))}</p><a class="btn k" href="${h(ADMIN.back)}">${t.admBack}</a>`; return; }
+  if(!ses){ el.innerHTML=`<h2 id="accT">${t.accT}</h2><p>${t.accP}</p><button type="button" class="btn k" data-acc="signin">${t.accIn}</button><button type="button" class="btn gh" data-acc="create">${t.accCreate}</button><a class="ares" href="${builderURL("drafts=1")}">${svg(ACC_I.draft,18)}<span>${t.accResume}</span></a>`; }
+  else el.innerHTML=`<div class="aid"><span class="av" aria-hidden="true">${h(initials())}</span><span style="min-width:0"><b id="accT">${h((DATA&&DATA.user.name)||t.accT)}</b><small>${h(ses.email)}</small></span></div>
+    <button type="button" class="arow" data-acc="dash">${svg(ACC_I.dash)}<span><b>${t.accDash}</b><small>${t.accDashS}</small></span></button>
+    <a class="arow" href="${builderURL("drafts=1")}" style="text-decoration:none">${svg(ACC_I.draft)}<span><b>${t.accDrafts}</b><small>${t.accDraftsS}</small></span></a>
+    <div class="asep"></div><button type="button" class="arow" data-acc="out" style="min-height:44px">${svg(ACC_I.out)}<span><b>${t.signOut}</b></span></button>`;
+  el.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>{ const k=b.dataset.acc; closeLayer(false);
+    if(k==="signin"||k==="create"){ AUTH.mode=k; AUTH.st="email"; AUTH.err=""; render(); const f=$("aEmail"); if(f) f.focus(); }
+    else if(k==="dash"){ location.hash="#/overview"; } else if(k==="out") askOut(); }); }
+function drawMenu(){ const M=CONFIG.menu;
+  $("kMenu").innerHTML=`<div class="kmh"><div><b id="kmT">Klicks Creatives UK</b><p>${t.mTag}</p></div><button type="button" class="kx" id="kmX" aria-label="${t.close}">${svg("<path d='M18 6 6 18'/><path d='m6 6 12 12'/>")}</button></div>
+    <a class="kml" href="${h(M.about)}" target="_blank" rel="noopener">${t.mAbout}</a><a class="kml" href="${h(M.site)}" target="_blank" rel="noopener">${t.mServices}</a>
+    ${t.mSvc.map(n=>`<a class="kml" href="${h(M.site)}" target="_blank" rel="noopener">${n}</a>`).join("")}
+    <a class="kml last" href="${h(M.contact)}">${t.mContact}</a><a class="btn k kmv" href="${h(M.site)}" target="_blank" rel="noopener">${t.mVisit}</a>`;
+  $("kmX").onclick=()=>closeLayer(); }
+
+/* ================= MODAL ================= */
+let MODFOCUS=null;
+function openMod(html, bind){ MODFOCUS=document.activeElement; $("mbox").innerHTML=html; $("mod").classList.add("on"); if(bind) bind($("mbox")); const f=$("mbox").querySelector("button,a,input"); if(f) f.focus(); }
+function closeMod(){ $("mod").classList.remove("on"); if(MODFOCUS&&MODFOCUS.focus) MODFOCUS.focus(); }
+$("mod").addEventListener("click",e=>{ if(e.target===$("mod")) closeMod(); });
+function askOut(){ openMod(`<h2 id="mT">${t.soT}</h2><p>${t.soP}</p><div class="row"><button type="button" class="btn gh" data-x>${t.cancel}</button><button type="button" class="btn k" id="mOut">${t.signOut}</button></div>`,
+  b=>{ b.querySelector("[data-x]").onclick=closeMod; $("mOut").onclick=signOut; }); }
+async function signOut(){ const s=session(); drop(); closeMod(); if(s&&!s.test) post("/account/signout",{session:s.session}).catch(()=>{}); AUTH={st:"email",mode:"signin",email:"",err:"",poll:null,timer:null,busy:false}; location.hash=""; render(); }
+
+/* ================= SIGN IN (AUTH01 / AUTH02, passwordless) ================= */
+function authView(){ const A=AUTH, dis=A.busy?"disabled":"", err=A.err?`<p class="err" role="alert">${h(A.err)}</p>`:"";
+  if(A.st==="check") return `<div class="auth"><div class="card"><h2>${t.chkT}</h2><p class="psub" style="margin:0">${t.chkP(h(A.email))}</p><p class="help">${t.chkP2}</p>${err}
+    <div class="dstack"><button type="button" class="btn k" id="aResend" ${dis}>${t.resend}</button><button type="button" class="btn gh" id="aChange">${t.change}</button></div></div></div>`;
+  return `<div class="auth"><div class="card"><h2>${A.mode==="create"?t.caT:t.siT}</h2><p class="psub">${A.mode==="create"?t.caP:t.siP}</p>
+    <div class="fld" style="margin:0"><label for="aEmail">${t.email}</label><input id="aEmail" type="email" autocomplete="email" value="${h(A.email)}" placeholder="${U.lang==="es"?"tu@ejemplo.com":"you@example.com"}"><p class="help">${t.priv}</p></div>${err}
+    <div class="dstack"><button type="button" class="btn k" id="aSend" ${dis}>${A.mode==="create"?t.create:t.send}</button></div>
+    <p class="help" style="margin-top:12px">${t.noPass}</p><p class="help">${t.newCust}</p>
+    <p style="margin:14px 0 0"><a class="lnk" href="mailto:${CONFIG.email}?subject=${encodeURIComponent("Dashboard access")}">${t.helpAcc}</a></p></div></div>`; }
+function bindAuth(){ 
+  if($("aEmail")) $("aEmail").oninput=e=>{ AUTH.email=e.target.value; };
+  if($("aEmail")) $("aEmail").onkeydown=e=>{ if(e.key==="Enter") sendLink(); };
+  if($("aSend")) $("aSend").onclick=sendLink; if($("aResend")) $("aResend").onclick=sendLink;
+  if($("aChange")) $("aChange").onclick=()=>{ clearInterval(AUTH.timer); AUTH.st="email"; AUTH.err=""; render(); $("aEmail").focus(); }; }
+async function sendLink(){ const em=AUTH.email.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ AUTH.err=t.errEmail; render(); return; }
+  AUTH.busy=true; AUTH.err=""; render();
+  try{ const j=await post("/draft/link",{email:em, lang:U.lang, returnUrl:location.href.split("#")[0], purpose:AUTH.mode==="create"?"create":"signin"}); AUTH.poll=j.poll; AUTH.email=em; AUTH.st="check"; poll(); }
+  catch(e){ AUTH.err=errText(e.code); }
+  AUTH.busy=false; render(); }
+function poll(){ clearInterval(AUTH.timer); AUTH.timer=setInterval(async()=>{ if(!AUTH.poll) return;
+  try{ const j=await post("/draft/poll",{poll:AUTH.poll});
+    if(j.state==="expired"){ clearInterval(AUTH.timer); AUTH.err=t.errExpired; render(); }
+    if(j.state==="verified"){ clearInterval(AUTH.timer); keep(j.session,j.email); AUTH.poll=null; location.hash="#/overview"; load(); }
+  }catch(e){ /* keep waiting */ } }, 3000); }
+async function fromLink(){ const q=new URLSearchParams(location.search), tok=q.get("draft"); if(!tok) return false;
+  q.delete("draft"); q.delete("p"); history.replaceState(null,"",location.pathname+(q.toString()?"?"+q:"")+location.hash);
+  try{ const j=await post("/draft/verify",{token:tok}); keep(j.session,j.email); return true; }
+  catch(e){ AUTH.err=errText(e.code); return false; } }
+
+/* ================= DATA ================= */
+async function load(){ const s=session(); if(!s){ render(); return; }
+  $("app").innerHTML=`<div class="loading">…</div>`;
+  if(ADMIN){ try{ DATA = await post("/admin/customer",{email:ADMIN.email}); }
+    catch(e){ $("app").innerHTML=`<div class="auth"><div class="card"><h2>${t.admExpired}</h2><div class="dstack"><a class="btn k" href="${h(ADMIN.back)}">${t.admBack}</a></div></div></div>`; return; }
+    if(!PRICES) fetch(CONFIG.endpoint+"/pricing").then(r=>r.ok?r.json():null).then(j=>{ PRICES=j; if(route()==="accessories") render(); }).catch(()=>{});
+    render(); return; }
+  try{ DATA=await post("/account/data",{session:s.session}); if(DATA.user.lang&&U.langBy!=="user") U.lang=DATA.user.lang; }
+  catch(e){ if(e.code==="draft_session"){ drop(); AUTH.err=t.errSession; } else AUTH.err=t.errGen; DATA=null; if(e.code!=="draft_session"){ renderError(); return; } }
+  if(!PRICES) fetch(CONFIG.endpoint+"/pricing").then(r=>r.ok?r.json():null).then(j=>{ PRICES=j; if(route()==="accessories") render(); }).catch(()=>{});
+  render(); }
+function renderError(){ $("app").innerHTML=`<div class="auth"><div class="card"><h2>${t.errGen}</h2><div class="dstack"><button type="button" class="btn k" id="retry">↻</button></div></div></div>`; $("retry").onclick=load; }
+/* Customer Test: every request is answered here; changes are shown on screen only. */
+const adminOrder=()=>"";
+const cardState=()=>{ if(!DATA) return null; if(DATA.cardDraft&&DATA.cardDraft.state) return DATA.cardDraft.state; if(DATA.card&&DATA.card.state) return DATA.card.state; return null; };
+const physOrders=()=>(DATA&&DATA.orders||[]).filter(o=>(o.items||[]).length);
+function mountCard(el, st){ if(!el||!st) return; const r=el.shadowRoot||el.attachShadow({mode:"open"}); try{ KE.mount(r, KE.merge(st), {mode:"publish", frame:"mobile", lang:U.lang}, null); KE.fitTo(r, 667); }catch(e){ r.innerHTML=""; } }
+const phone=(id)=>`<div class="phone"><div class="tsc" id="${id}"></div></div>`;
+function copy(text){ (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>toast(t.copied)).catch(()=>{ const i=document.createElement("textarea"); i.value=text; document.body.appendChild(i); i.select(); try{ document.execCommand("copy"); toast(t.copied); }catch(e){} i.remove(); }); }
+
+/* ================= SECTIONS ================= */
+function status(){ const c=DATA.card; if(c) return c.status; return (DATA.drafts||[]).length?"draft":null; }
+const badge=st=>st?`<span class="badge ${st==="published"?"ok":st==="inactive"?"off":"k"}">${t.st[st]}</span>`:"";
+function vOverview(){ const c=DATA.card, st=status(), S=cardState(), d0=(DATA.drafts||[])[0], B=S?S.biz:{};
+  let main;
+  if(c) main=`<div class="cardov">${phone("pvO")}<div class="ci"><h4>${h(B.name||B.company||"")}</h4><p class="ti">${h(B.title||B.company&&B.name?B.title||B.company:"")}</p>
+      <div class="fld"><label for="oLink">${t.publicLink}</label><input id="oLink" type="text" readonly value="${h(c.url||"")}" placeholder="${h(t.linkPending)}"></div>
+      <div class="acts" style="margin-top:0"><a class="btn k" href="#/card">${t.editCard}</a>${c.status==="published"&&c.url?`<a class="btn gh" href="${h(c.url)}" target="_blank" rel="noopener">${t.viewCard}</a>`:""}</div>
+      ${c.url?`<p style="margin:10px 0 0"><button type="button" class="lnk" data-copy="${h(c.url)}">${t.copyLink}</button></p>`:`<p class="help">${t.linkPending}</p>`}</div></div>`;
+  else if(d0) main=`<div class="cardov"><div class="ph-ph">${t.draftCard}</div><div class="ci"><h4>${h(d0.name||t.st.draft)}</h4><p class="ti">${h(t.date(d0.updated_at))}</p><div class="acts"><a class="btn k" href="${builderURL("open="+encodeURIComponent(d0.id))}">${t.contEdit}</a></div></div></div>`;
+  else main=`<div class="empty"><h3 style="color:var(--ink)">${t.noCardT}</h3><p>${t.noCardP}</p><a class="btn k" href="${builderURL()}">${t.startBuild}</a></div>`;
+  const po=physOrders().length;
+  return `<div class="grid g21" style="margin-bottom:16px"><div class="card"><div class="hrow"><h3>${t.myCard}</h3>${badge(st)}</div>${main}</div>
+    <div class="stk"><div class="card"><h3>${t.kitT}</h3><p>${t.kitP}</p><a class="btn k" href="#/kit">${t.openKit}</a></div>
+      <div class="card"><h3>${t.ordT}</h3><p>${po?t.ordN(po):t.ordNone}</p><a class="btn gh" href="#/orders">${t.viewOrd}</a></div></div></div>
+    <div class="grid g3">${[["accessories",t.accT2,t.accP2],["billing",t.planT,t.planP],["services",t.svcT,t.svcP]].map(([k,a,b])=>`<div class="card"><h3>${a}</h3><p>${b}</p><a class="lnk" href="#/${k}">${t.openSec}</a></div>`).join("")}</div>`; }
+const LIM={name:35,title:40,desc:80,email:120,phone:30,web:200};
+function vCard(){ const c=DATA.card, S=cardState();
+  if(!c) return noCard();
+  if(!FORM) FORM=KE.clone?KE.clone(KE.merge(S)):JSON.parse(JSON.stringify(KE.merge(S)));
+  const B=FORM.biz, f=(k,lab,type="text",area)=>{ const v=B[k]||"", over=v.length>LIM[k];
+    return `<div class="fld"><label for="f_${k}"><span>${lab}</span><span class="cnt${over?" over":""}" id="c_${k}">${v.length}/${LIM[k]}</span></label>${area?`<textarea id="f_${k}" data-f="${k}" rows="3">${h(v)}</textarea>`:`<input id="f_${k}" type="${type}" data-f="${k}" value="${h(v)}">`}<p class="err" id="e_${k}" hidden></p></div>`; };
+  const pend=DATA.cardDraft?`<p class="note" style="margin:0 0 14px">${t.savedAt(t.date(DATA.cardDraft.updated_at))}</p>`:"";
+  return `<div class="grid g12"><div class="card"><h3>${t.bizT}</h3>${pend}
+      <div class="grid g2" style="gap:0 16px">${f("name",t.fName)}${f("title",t.fTitle)}</div>${f("desc",t.fDesc,"text",true)}
+      <div class="grid g2" style="gap:0 16px">${f("email",t.fEmail,"email")}${f("phone",t.fPhone,"tel")}</div>${f("web",t.fWeb,"url")}
+      <h3 style="margin-top:4px">${t.designT}</h3><p class="help" style="margin:0">${t.designP}</p>
+      <p class="err" id="fErr" hidden></p><div class="acts"><button type="button" class="btn k" id="fSave">${t.save}</button><button type="button" class="btn gh" id="fEditor">${t.openEditor}</button></div>
+      <p class="help">${t.reviewNote}</p></div>
+    <div class="card"><h3>${t.prevT}</h3><div style="display:flex;justify-content:center;margin:10px 0 16px">${phone("pvC")}</div>
+      <div class="fld"><label for="pLink">${t.permLink}</label><input id="pLink" type="text" readonly value="${h(c.url||"")}" placeholder="${h(t.linkPending)}"></div>${c.url?`<button type="button" class="lnk" data-copy="${h(c.url)}">${t.copyPublic}</button>`:""}</div></div>${chgHTML()}`; }
+function chgHTML(){ const L=DATA.changes||[]; if(!L.length) return "";
+  return `<div class="card" style="margin-top:16px"><h3>${t.chT}</h3>${L.map(c=>`<div class="lrow"><span><b>${h(c.notes||c.id)}</b><small>${h(c.orderRef)} · ${h(t.date(c.created_at))}${c.free?` · ${t.chFree}`:""}</small></span><span class="badge k">${t.chSt[c.status]||h(c.status)}</span></div>`).join("")}<p class="help" style="margin:10px 0 0">${t.chNote}</p></div>`; }
+function validate(){ const B=FORM.biz, E={}; const len=k=>(B[k]||"").length>LIM[k];
+  if(!(B.name||"").trim()&&!(B.company||"").trim()) E.name=t.vName; else if(len("name")) E.name=t.vName;
+  ["title","desc","phone"].forEach(k=>{ if(len(k)) E[k]=t.vLen(LIM[k]); });
+  if(B.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(B.email.trim())) E.email=t.vEmail;
+  if(B.web&&!/^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/i.test(B.web.trim())) E.web=t.vWeb;
+  if(B.phone&&!/^[+()\d\s-]{6,}$/.test(B.phone.trim())) E.phone=t.vPhone;
+  Object.keys(LIM).forEach(k=>{ const e=$("e_"+k); if(e){ e.hidden=!E[k]; e.textContent=E[k]||""; } }); $("fErr").hidden=!Object.keys(E).length; $("fErr").textContent=t.vFix;
+  return !Object.keys(E).length; }
+async function saveCard(open){ if(!validate()) return null; const s=session(); if(!s) return null; const btn=open?$("fEditor"):$("fSave"); btn.disabled=true;
+  if(ADMIN){ try{ const j = ADMIN.test ? {id:"test", updated_at:new Date().toISOString()} : await post("/admin/customer/card",{email:ADMIN.email, orderRef:DATA.card.ref, state:FORM});
+      DATA.cardDraft={id:j.id, state:JSON.parse(JSON.stringify(FORM)), updated_at:j.updated_at}; toast(ADMIN.test?t.admTestSaved:t.admSaved); render(); }
+    catch(e){ toast(errText(e.code)); } finally{ if(btn&&btn.isConnected) btn.disabled=false; } return null; }
+  try{ const j=await post("/draft/save",{session:s.session, id:DATA.cardDraft?DATA.cardDraft.id:null, name:`${DATA.card.ref} · edits`, state:FORM, step:1, sub:"", orderRef:DATA.card.ref});
+    DATA.cardDraft={id:j.id, state:JSON.parse(JSON.stringify(FORM)), updated_at:j.updated_at}; if(!open){ toast(s.test?t.tstSaved:t.saved); render(); } return j.id; }
+  catch(e){ toast(errText(e.code)); if(e.code==="draft_session"){ drop(); render(); } return null; }
+  finally{ if(btn&&btn.isConnected) btn.disabled=false; } }
+function noCard(){ const d0=(DATA.drafts||[])[0];
+  return `<div class="card"><div class="empty"><h3 style="color:var(--ink)">${t.noCardT}</h3><p>${t.noCardP}</p>${d0?`<a class="btn k" href="${builderURL("open="+encodeURIComponent(d0.id))}">${t.contEdit}</a>`:`<a class="btn k" href="${builderURL()}">${t.startBuild}</a>`}</div></div>`; }
+function vKit(){ const c=DATA.card, url=c&&c.url;
+  return `<div class="grid g2"><div class="card"><h3>${t.qrT}</h3>${url?`<div class="qrow"><div class="qr" id="qrBox">${KQR.svg(url)}</div><div class="ci"><div class="fld"><label for="kLink">${t.yourLink}</label><input id="kLink" type="text" readonly value="${h(url)}"></div>
+      <div class="acts" style="margin-top:0;flex-direction:column;align-items:flex-start"><button type="button" class="btn gh" data-copy="${h(url)}">${t.copyLink}</button><button type="button" class="btn k" id="dlQr">${t.dlQr}</button></div></div></div>
+      ${c.status!=="published"?`<p class="help">${t.qrNotLive}</p>`:""}`:`<p class="empty">${t.qrNone}</p>`}</div>
+    <div class="card"><h3>${t.walT}</h3>${[t.apple,t.google].map(w=>`<div class="lrow"><span><b>${w}</b><small>${t.walPend}</small></span><span class="pill">${t.notConn}</span></div>`).join("")}</div>
+    <div class="card"><h3>${t.nfcT}</h3><p>${t.nfcP}</p><button type="button" class="btn gh" data-guide="nfc">${t.readGuide}</button></div>
+    <div class="card"><h3>${t.shT}</h3><p>${t.shP}</p><button type="button" class="btn gh" data-guide="share">${t.readGuide}</button></div></div>`; }
+function dlQr(){ const url=DATA.card.url, m=KQR.matrix(url), n=m.length, sc=16, z=(n+8)*sc, cv=document.createElement("canvas"); cv.width=cv.height=z; const g=cv.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,z,z); g.fillStyle="#111";
+  m.forEach((row,r)=>row.forEach((on,c)=>{ if(on) g.fillRect((c+4)*sc,(r+4)*sc,sc,sc); })); const a=document.createElement("a"); a.href=cv.toDataURL("image/png"); a.download=`klicks-qr-${(url.split("/").pop()||"card")}.png`; document.body.appendChild(a); a.click(); a.remove(); }
+function guide(k){ openMod(`<h2 id="mT">${k==="nfc"?t.nfcT:t.shT}</h2>${k==="share"?`<img src="../kit/digital-card-sharing-guide.webp" alt="">`:""}<p>${k==="nfc"?t.nfcGuideP:t.shGuideP}</p><p class="help">${t.guideDeliv}</p><div class="row"><button type="button" class="btn k" data-x>${t.close}</button></div>`, b=>b.querySelector("[data-x]").onclick=closeMod); }
+function vAnalytics(){ const S=cardState(), btns=S&&S.buttons||[];
+  return `<p class="note" style="margin:0 0 16px">${t.anNote}</p><div class="grid g3" style="margin-bottom:16px">${[t.views,t.clicks,t.saves].map(x=>`<div class="card met"><h3>${x}</h3><div class="v" aria-label="${t.await}">—</div><small>${t.await}</small></div>`).join("")}</div>
+    <div class="grid g12"><div class="card"><h3>${t.overTime}</h3><p class="empty" style="padding:60px 8px">${t.noTrack}</p></div>
+    <div class="card bars"><h3>${t.btnPerf}</h3>${btns.length?btns.map(b=>`<div class="br">${h(b.label)}<div></div></div>`).join(""):`<p class="help">${t.noBtns}</p>`}</div></div>`; }
+const selCount=()=>Object.values(U.sel).reduce((a,b)=>a+(+b.qty||0),0);
+const priceOf=id=>PRICES&&PRICES.products&&PRICES.products[id]?PRICES.products[id].price:null;
+function vAccessories(){ const L=U.lang;
+  return `<div class="hrow" style="align-items:center;margin:0 0 14px"><p class="help" style="margin:0">${t.accNote}</p><button type="button" class="btn gh" id="viewSel">${t.viewSel(selCount())}</button></div>
+    <div class="grid g3">${KD.PRODUCTS.map(p=>{ const pr=priceOf(p.id), inS=!!U.sel[p.id];
+      return `<div class="card acc"><img src="../accessories/${h(p.photo)}" alt="" loading="lazy"><b>${h(p[L])}</b><span class="pr">${pr!=null?`${money(conv(pr),curNow().cur)} · ${h(p.pack?p.pack[L]:t.each)}`:t.priceTbc}</span>
+        <button type="button" class="btn ${p.flow?"k":"gh"}" data-add="${p.id}">${inS?t.inSel:p.flow?t.personalise:t.addSel}</button></div>`; }).join("")}</div>`; }
+function selModal(){ const L=U.lang, ids=Object.keys(U.sel).filter(id=>KD.PRODUCTS.some(p=>p.id===id)); let sub=0, known=true;
+  const rows=ids.map(id=>{ const p=KD.PRODUCTS.find(x=>x.id===id), q=+U.sel[id].qty||1, pr=priceOf(id); if(pr==null) known=false; else sub+=conv(pr)*q;
+    return `<div class="lrow"><span><b>${h(p[L])}</b><small>${pr!=null?money(conv(pr),curNow().cur)+" × "+q:t.priceTbc}${p.flow?" · "+t.persNote:""}</small></span><span style="display:flex;gap:6px;align-items:center"><button type="button" class="btn gh" data-q="${id}" data-d="-1" aria-label="−" style="min-width:38px;padding:0">−</button><b>${q}</b><button type="button" class="btn gh" data-q="${id}" data-d="1" aria-label="+" style="min-width:38px;padding:0">+</button><button type="button" class="lnk" data-rm="${id}">${t.remove}</button></span></div>`; }).join("");
+  openMod(`<h2 id="mT">${t.selT}</h2>${rows||`<p class="empty">${t.selNone}</p>`}${rows&&known?`<div class="kv"><b>${t.subtotal}</b><b>${money(sub,curNow().cur)}</b></div><p class="help">${t.accNote}</p>`:""}
+    ${rows?`<p class="note" style="margin-top:12px">${t.selPend}</p>`:""}<div class="row"><button type="button" class="btn gh" data-x>${t.close}</button>${rows?`<a class="btn k" href="mailto:${CONFIG.email}?subject=${encodeURIComponent("Accessories order")}&body=${encodeURIComponent(ids.map(id=>`${KD.PRODUCTS.find(x=>x.id===id).en} × ${U.sel[id].qty}`).join("\n")+(DATA.card?`\n\nCard: ${DATA.card.ref}`:""))}">${t.contactOrder}</a>`:""}</div>`,
+    b=>{ b.querySelector("[data-x]").onclick=closeMod; b.querySelectorAll("[data-q]").forEach(x=>x.onclick=()=>{ const s=U.sel[x.dataset.q]; s.qty=Math.max(1,Math.min(99,(+s.qty||1)+(+x.dataset.d))); saveU(); selModal(); render(true); });
+      b.querySelectorAll("[data-rm]").forEach(x=>x.onclick=()=>{ delete U.sel[x.dataset.rm]; saveU(); selModal(); render(true); }); }); }
+function vOrders(){ const os=DATA.orders||[], L=U.lang;
+  const tbl=os.length?`<table class="tbl"><thead><tr><th>${t.oRef}</th><th>${t.oDate}</th><th>${t.oItems}</th><th>${t.oTotal}</th><th>${t.oStatus}</th><th>${t.oShip}</th></tr></thead><tbody>${os.map(o=>`<tr><td><b>${h(o.ref)}</b>${ADMIN&&o.id?`<br><a class="lnk" href="${adminOrder(o.id)}">${t.admOpen}</a>`:""}</td><td>${h(t.date(o.paidAt||o.createdAt))}</td><td>${h([t.cardOnly,...(o.items||[]).map(i=>`${i[L]||i.en} × ${i.qty}`)].join(", "))}</td><td>${money(o.amountTotal,o.currency)}</td><td>${h(t.os[o.status]||o.status)}</td><td>${h(t.ss[o.shipping]||o.shipping||"")}${o.tracking?`<small style="display:block;color:var(--mut)">${t.tracking}: ${h(o.tracking)}</small>`:""}</td></tr>`).join("")}</tbody></table>`
+    :`<div class="empty"><b style="color:var(--ink)">${t.noOrd}</b><p>${t.noOrdP}</p></div>`;
+  return `<div class="card" style="margin-bottom:16px"><div class="hrow" style="align-items:center"><h3>${t.histT}</h3><a class="btn gh" href="#/accessories">${t.browse}</a></div>${tbl}</div>
+    <div class="card"><h3>${t.supT}</h3><p>${t.supP}</p><a class="btn gh" href="#/help">${t.getHelp}</a></div>`; }
+function vServices(){ const q=DATA.enquiries||[];
+  return `<div class="grid g2" style="margin-bottom:16px"><div class="card"><h3>${t.brT}</h3><p>${t.brP}</p><a class="btn k" href="${builderURL("enq=branding")}">${t.brCta}</a></div><div class="card"><h3>${t.cuT}</h3><p>${t.cuP}</p><a class="btn k" href="${builderURL("enq=custom")}">${t.cuCta}</a></div></div>
+    <div class="card" style="margin-bottom:16px"><h3>${t.enqT}</h3>${q.length?q.map(e=>`<div class="lrow"><span><b>${h(e.ref)}</b><small>${h(t.enqType[e.type]||e.type)} · ${h(t.date(e.created_at))}</small></span><span class="badge k">${h(t.es_[e.status]||e.status)}</span></div>`).join(""):`<p class="empty">${t.enqNone}</p>`}</div>
+    <p class="note">${t.enqNote}</p>`; }
+function vBilling(){ const c=DATA.card, paid=(DATA.orders||[]).filter(o=>o.paidAt);
+  const acc=!c?t.accessOff:c.status==="published"?t.accessOn:c.status==="inactive"?t.accessInactive:t.accessPrep;
+  const sub=DATA.subscription;
+  return `<div class="grid g2" style="margin-bottom:16px">${sub?`<div class="card"><div class="hrow"><h3>${t.curPlan}</h3><span class="pill">${t.subSt[sub.status]||h(sub.status)}</span></div><p style="margin:0 0 6px;font-weight:700">${t.planN[sub.plan]||h(sub.plan)}</p>
+      <div class="kv"><b>${t.access}</b><span>${acc}</span></div><div class="kv"><b>${t.subSince}</b><span>${h(t.date(sub.started_at))}</span></div><div class="kv"><b>${t.renewal}</b><span>${h(t.date(sub.renews_at))} · ${money(sub.amount,sub.currency)}</span></div></div>`
+    :`<div class="card"><div class="hrow"><h3>${t.curPlan}</h3><span class="pill">${t.notConf}</span></div><p class="help" style="margin:0 0 6px">${t.planTxt}</p>
+      <div class="kv"><b>${t.access}</b><span>${acc}</span></div><div class="kv"><b>${t.renewal}</b><span>${t.notSet}</span></div></div>`}
+    <div class="card"><h3>${t.payT}</h3><p>${t.payP}</p><p class="note">${t.payNote}</p></div></div>
+    <div class="card"><h3>${t.invT}</h3>${paid.length?paid.map(o=>`<div class="lrow"><span><b>${h(o.ref)}</b><small>${h(t.date(o.paidAt))}</small></span><b>${money(o.amountTotal,o.currency)}</b></div>`).join(""):`<p class="empty">${t.invNone}</p>`}</div>`; }
+function vSettings(){ const u=DATA.user, s=session();
+  return `<div class="grid g2"><div class="card"><h3>${t.persT}</h3><div class="fld"><label for="sName">${t.holder}</label><input id="sName" type="text" maxlength="80" value="${h(u.name)}" autocomplete="name"></div>
+      <div class="fld"><label for="sEmail">${t.cEmail}</label><input id="sEmail" type="email" readonly value="${h(u.email||s.email)}"><p class="help">${t.cEmailH}</p></div>
+      <div class="fld"><label for="sLang">${t.prefLang}</label><select id="sLang"><option value="en" ${(u.lang||U.lang)==="en"?"selected":""}>English (UK)</option><option value="es" ${(u.lang||U.lang)==="es"?"selected":""}>Español</option></select></div>
+      <button type="button" class="btn k" id="sSave">${t.saveAcc}</button></div>
+    <div class="stk"><div class="card"><h3>${t.secT}</h3><p style="margin:0">${t.secP}</p></div><div class="card"><h3>${t.addrT}</h3><p>${t.addrP}</p><a class="btn gh" href="#/orders">${t.manageDel}</a></div></div></div>`; }
+function vHelp(){ const r=DATA.support||[];
+  return `<div class="grid g2"><div class="card"><h3>${t.faqT}</h3>${t.faq.map(([q,a],i)=>`<div class="faq"><button type="button" aria-expanded="false" aria-controls="fa${i}" data-faq="${i}"><span>${q}</span><span class="pm" aria-hidden="true">+</span></button><p id="fa${i}" hidden>${a}</p></div>`).join("")}</div>
+    <div class="stk">${ADMIN?`<div class="card"><h3>${t.conT}</h3><p class="help" style="margin:0">${t.admNoSupport}</p></div>`:`<div class="card"><h3>${t.conT}</h3><div class="fld"><label for="hTopic">${t.topic}</label><select id="hTopic">${Object.entries(t.topics).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div>
+      <div class="fld"><label for="hMsg">${t.howHelp}</label><textarea id="hMsg" rows="5" maxlength="4000" placeholder="${h(t.descIssue)}"></textarea><p class="err" id="hErr" hidden></p></div><button type="button" class="btn k" id="hSave">${t.saveReq}</button></div>`}
+    ${r.length?`<div class="card"><h3>${t.myReq}</h3>${r.map(x=>`<div class="lrow"><span><b>${h(t.topics[x.topic]||x.topic)}</b><small>${h(t.date(x.created_at))}</small></span><span class="badge k">${h(t.rs[x.status]||x.status)}</span></div>`).join("")}</div>`:""}</div></div>`; }
+const VIEWS={overview:vOverview, card:vCard, kit:vKit, analytics:vAnalytics, accessories:vAccessories, orders:vOrders, services:vServices, billing:vBilling, settings:vSettings, help:vHelp};
+
+/* ================= ASSISTANT (in the content flow; never covers the card) ================= */
+function asstHTML(r){ if(!U.asst) return ""; const s=U.mode==="creative"&&t.sugg[r];
+  return `<section class="asst" aria-label="${t.kA}"><div class="ah"><img src="${MASCOT_ICON}" alt=""><b>${t.kA} · ${U.mode==="creative"?t.creative:t.essential}</b><button type="button" class="x" id="kX" aria-label="${t.kClose}">×</button></div>
+    <div class="amode" role="group" aria-label="${t.modeL}"><span>${t.modeL}</span>${["essential","creative"].map(k=>`<button type="button" data-am="${k}" aria-pressed="${U.mode===k}">${t[k]}</button>`).join("")}</div>
+    <p>${t.tips[r]}</p>${s?`<p>${s}</p>`:""}${r!=="help"?`<p><a class="lnk" href="#/help">${t.toHelp}</a></p>`:""}</section>`; }
+
+/* ================= RENDER ================= */
+function render(keepScroll){ t=T[U.lang]; document.documentElement.lang=U.lang==="es"?"es":"en-GB"; document.title=`Klicks ${t.app}`;
+  $("ghT").textContent=t.app; $("lngFlag").innerHTML=$("lngList").querySelector(`[data-lang="${U.lang}"] .flag`).innerHTML; $("lngBtn").setAttribute("aria-label",`${t.langL}: ${U.lang==="es"?"Español":"English"}`);
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-selected",b.dataset.lang===U.lang)); $("accBtn").setAttribute("aria-label",t.accL); $("accBtn").title=t.accL; $("menuBtn").setAttribute("aria-label",t.menuL);
+  if(LAYER&&LAYER.el.id==="accPop") drawAcc(); if(LAYER&&LAYER.el.id==="kMenu") drawMenu();
+  const s=session(), y=scrollY;
+  if(!s||!DATA){ $("kFloat").hidden=true; if(s&&!DATA){ return; } $("app").innerHTML=authView(); bindAuth(); return; }   // nothing private before the identity is verified
+  const r=route();
+  $("app").innerHTML=`${CUST_TEST()&&!ADMIN?`<div class="admbar" role="status"><span><b>${t.tstT}</b> ${t.tstP}</span></div>`:""}${ADMIN?`<div class="admbar" role="status"><span><b>${t.admMode}</b> ${h(t.admP(ADMIN.name?`${ADMIN.name} (${ADMIN.email})`:ADMIN.email, ADMIN.admin))}${ADMIN.test?` · ${t.admTest}`:""}</span><a class="btn gh" href="${h(ADMIN.back)}" id="admBack">${t.admBack}</a></div>`:""}<div class="shell"><aside class="side"><nav aria-label="${t.dash}">${SECTIONS.map(([g,ks],i)=>`${i?"<hr>":""}<h3>${t.nav[g]}</h3>${ks.map(k=>`<a href="#/${k}" ${k===r?'aria-current="page"':""}>${t.sec[k]}</a>`).join("")}`).join("")}</nav>
+    <div class="out">${ADMIN?`<a class="btn k" href="${h(ADMIN.back)}">${t.admBack}</a>`:`<button type="button" class="btn k" id="sideOut">${t.signOut}</button>`}</div></aside>
+    <main id="main"><p class="crumb">${t.dash} / ${t.sec[r]}</p><h2 class="pt">${t.sec[r]}</h2><p class="psub">${r==="overview"?t.subs.overview(DATA.user.name):t.subs[r]}</p>${asstHTML(r)}${VIEWS[r]()}</main></div>`;
+  const cnt=1+(U.mode==="creative"&&t.sugg[r]?1:0); $("kFloat").hidden=U.asst; document.body.classList.toggle("kshut",!U.asst); $("kFloatL").textContent=t.kOpen; $("kFloat").title=t.kOpen; $("kFloat").ariaLabel=`${t.kOpen} · ${t.kPend(cnt)}`;
+  $("kFloat").querySelector(".kcnt")?.remove(); $("kFloat").insertAdjacentHTML("beforeend",`<span class="kcnt" aria-hidden="true">${cnt}</span>`);
+  bind(r); if(keepScroll) scrollTo(0,y); }
+function bind(r){ if($("sideOut")) $("sideOut").onclick=askOut;
+  document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copy(b.dataset.copy));
+  if($("kX")) $("kX").onclick=()=>{ U.asst=false; U.shut=true; saveU(); render(true); $("kFloat").focus(); };
+  document.querySelectorAll("[data-am]").forEach(b=>b.onclick=()=>{ U.mode=b.dataset.am; saveU(); render(true); const f=document.querySelector(`[data-am="${U.mode}"]`); if(f) f.focus(); });
+  const S=cardState();
+  if(r==="overview"&&DATA.card) mountCard($("pvO"), S);
+  if(r==="card"&&DATA.card){ mountCard($("pvC"), FORM);
+    document.querySelectorAll("[data-f]").forEach(i=>i.oninput=()=>{ const k=i.dataset.f; FORM.biz[k]=i.value; const c=$("c_"+k); c.textContent=`${i.value.length}/${LIM[k]}`; c.classList.toggle("over",i.value.length>LIM[k]); mountCard($("pvC"), FORM); });
+    $("fSave").onclick=()=>saveCard(false);
+    $("fEditor").onclick=async()=>{ if(CUST_TEST()&&!ADMIN){ toast(t.tstNA); return; } if(ADMIN){ const o=(DATA.orders||[]).find(x=>x.ref===DATA.card.ref); if(o&&o.id) location.href=adminOrder(o.id); return; }
+      const id=await saveCard(true); if(id) location.href=builderURL("open="+encodeURIComponent(id)); }; }
+  if($("dlQr")) $("dlQr").onclick=dlQr;
+  document.querySelectorAll("[data-guide]").forEach(b=>b.onclick=()=>guide(b.dataset.guide));
+  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{ const id=b.dataset.add; if(!U.sel[id]) U.sel[id]={qty:1}; saveU(); render(true); selModal(); });
+  if($("viewSel")) $("viewSel").onclick=selModal;
+  document.querySelectorAll("[data-faq]").forEach(b=>b.onclick=()=>{ const p=$("fa"+b.dataset.faq), o=p.hidden; p.hidden=!o; b.setAttribute("aria-expanded",o); b.querySelector(".pm").textContent=o?"−":"+"; });
+  if($("hSave")) $("hSave").onclick=async()=>{ const m=$("hMsg").value.trim(), e=$("hErr"); if(m.length<10){ e.hidden=false; e.textContent=t.reqShort; return; } e.hidden=true; $("hSave").disabled=true;
+    try{ const x=await post("/account/support",{session:session().session, topic:$("hTopic").value, message:m}); DATA.support=[x,...(DATA.support||[])]; toast(t.reqSaved); render(true); }
+    catch(er){ e.hidden=false; e.textContent=errText(er.code); $("hSave").disabled=false; } };
+  if($("sSave")) $("sSave").onclick=async()=>{ const name=$("sName").value.trim(), lang=$("sLang").value; $("sSave").disabled=true;
+    try{ if(ADMIN){ if(!ADMIN.test) await post("/admin/customer/settings",{email:ADMIN.email, name, lang}); DATA.user.name=name; DATA.user.lang=lang; toast(ADMIN.test?t.admTestSaved:t.admSaved); render(true); return; }
+      await post("/account/settings",{session:session().session, name, lang}); DATA.user.name=name; DATA.user.lang=lang; U.lang=lang; U.langBy="user"; saveU(); toast(T[lang].accSaved); render(true); }
+    catch(er){ toast(errText(er.code)); $("sSave").disabled=false; } }; }
+$("kFloat").onclick=()=>{ U.asst=true; U.shut=false; saveU(); render(true); const x=$("kX"); if(x){ x.closest(".asst").scrollIntoView({block:"center"}); x.focus({preventScroll:true}); } };
+$("kFloatImg").src=MASCOT_ICON;
+addEventListener("hashchange",()=>{ if(route()!=="card") FORM=null; closeLayer(false); render(); scrollTo(0,0); });
+(async()=>{ await fromLink(); if(session()) load(); else render(); })();
+</script>
+</body>
+</html>
